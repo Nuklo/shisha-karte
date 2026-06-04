@@ -175,6 +175,16 @@ class ShishaApp {
     const categoryObj = this.categories.find(c => c.id === catId);
     document.getElementById("current-category-name").innerText = categoryObj ? categoryObj.name : "Karte";
 
+    // Update Dynamic Extras Banner
+    const extrasBanner = document.getElementById("category-extras-banner");
+    if (categoryObj && categoryObj.extras) {
+      extrasBanner.innerHTML = `<span class="extras-label">Extras:</span> ${categoryObj.extras}`;
+      extrasBanner.classList.remove("hidden");
+    } else {
+      extrasBanner.innerHTML = "";
+      extrasBanner.classList.add("hidden");
+    }
+
     this.renderMenu();
   }
 
@@ -242,22 +252,20 @@ class ShishaApp {
       }
 
       card.innerHTML = `
-        <div class="card-header-row">
-          <div class="card-title-block">
-            <div class="card-title-row">
-              <h3 class="card-title">${item.name}</h3>
-              ${statusBadgesHtml}
-            </div>
-            <span class="card-brand">${item.brand}</span>
+        <div class="card-left">
+          <div class="card-title-row">
+            <h3 class="card-title">${item.name}</h3>
+            ${statusBadgesHtml}
           </div>
-          <span class="card-price">${item.price.toFixed(2).replace(".", ",")} €</span>
-        </div>
-        <div class="card-body">
-          <p class="card-description">${item.description}</p>
-        </div>
-        <div class="card-footer-row">
+          <span class="card-brand">${item.brand}</span>
           <div class="card-tags">
             ${tagsHtml}
+          </div>
+        </div>
+        <div class="card-right">
+          <p class="card-description">${item.description}</p>
+          <div class="card-price-container">
+            <span class="card-price">${item.price.toFixed(2).replace(".", ",")} €</span>
           </div>
         </div>
       `;

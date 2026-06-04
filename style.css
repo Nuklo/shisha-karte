@@ -525,106 +525,118 @@ h1, h2, h3, h4 {
   border-radius: 4px;
 }
 
-.shisha-card-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 15px;
+/* Category Extras Banner */
+.category-extras-banner {
+  background: rgba(139, 92, 246, 0.08);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  color: #c084fc;
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-align: center;
+  padding: 10px 16px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  letter-spacing: 0.5px;
+  box-shadow: 0 0 15px rgba(139, 92, 246, 0.05);
+}
+.extras-label {
+  color: var(--accent-gold);
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-right: 5px;
 }
 
-.glass-card {
-  background: var(--bg-card);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--border-glass);
-  border-radius: 12px;
-  transition: var(--transition-smooth);
+.shisha-card-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0; /* Minimal list styling - items touch and have dividers */
 }
 
 .shisha-card {
   position: relative;
   display: flex;
-  flex-direction: column;
-  padding: 16px 20px;
-  overflow: hidden;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 8px;
+  gap: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  transition: var(--transition-fast);
+  background: transparent;
+  border-radius: 0;
 }
 .shisha-card:hover {
-  transform: translateY(-3px) scale(1.01);
-  background: var(--bg-card-hover);
-  border-color: var(--border-glass-hover);
-  box-shadow: var(--shadow-gold);
+  background: rgba(255, 255, 255, 0.02);
+  padding-left: 14px;
 }
 
 .shisha-card.recommended {
-  border-color: rgba(212, 175, 55, 0.4);
+  border-left: 2px solid var(--accent-gold);
+  padding-left: 14px;
 }
 .shisha-card.recommended::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 4px;
-  height: 100%;
-  background: linear-gradient(to bottom, var(--accent-gold), transparent);
+  display: none;
 }
 
 /* Card Layout Elements */
-.card-header-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 10px;
-  margin-bottom: 6px;
-}
-
-.card-title-block {
+.card-left {
   display: flex;
   flex-direction: column;
+  gap: 4px;
+  flex: 0 0 42%;
+  max-width: 42%;
 }
+
 .card-title-row {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
 }
 .card-title {
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   font-weight: 700;
   color: var(--text-primary);
   line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 .card-brand {
   font-family: var(--font-ui);
-  font-size: 0.65rem;
+  font-size: 0.6rem;
   text-transform: uppercase;
-  letter-spacing: 1.5px;
+  letter-spacing: 1px;
   color: var(--text-muted);
-  margin-top: 1px;
+}
+
+.card-right {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+  gap: 15px;
+}
+
+.card-description {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  text-align: left;
+}
+
+.card-price-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
 }
 
 .card-price {
   font-family: var(--font-ui);
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   font-weight: 700;
   color: var(--accent-gold);
   white-space: nowrap;
-}
-
-/* Inner Layout description directly beside name concept */
-.card-body {
-  margin-bottom: 12px;
-}
-.card-description {
-  font-size: 0.8rem;
-  color: var(--text-secondary);
-  line-height: 1.45;
-}
-
-.card-footer-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: auto;
-  padding-top: 5px;
-  border-top: 1px solid rgba(255,255,255,0.03);
 }
 
 /* Tags in Card */
@@ -632,14 +644,15 @@ h1, h2, h3, h4 {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
+  margin-top: 2px;
 }
 .tag-badge {
   font-family: var(--font-ui);
-  font-size: 0.58rem;
+  font-size: 0.55rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  padding: 3px 8px;
+  padding: 2px 6px;
   border-radius: 4px;
   border: 1px solid transparent;
 }
@@ -655,7 +668,7 @@ h1, h2, h3, h4 {
   font-size: 0.6rem;
   font-weight: 800;
   text-transform: uppercase;
-  padding: 3px 6px;
+  padding: 2px 6px;
   border-radius: 4px;
 }
 .badge-bestseller {
@@ -672,6 +685,28 @@ h1, h2, h3, h4 {
   background: rgba(239, 68, 68, 0.15);
   border: 1px solid #ef4444;
   color: #f87171;
+}
+
+/* Mobile responsive layout tweaks for list view */
+@media (max-width: 480px) {
+  .shisha-card {
+    padding: 14px 4px;
+    gap: 12px;
+  }
+  .card-left {
+    flex: 0 0 42%;
+    max-width: 42%;
+  }
+  .card-title {
+    font-size: 0.95rem;
+  }
+  .card-description {
+    font-size: 0.78rem;
+    line-height: 1.35;
+  }
+  .card-price {
+    font-size: 0.95rem;
+  }
 }
 
 /* --- No Results --- */
