@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURA - Premium Digital Shisha Menu</title>
+  <!-- Google Fonts for Luxury & Modern UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Inter:wght@300;400;500;600&family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background Ambient Lights -->
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+  <div class="ambient-glow glow-3"></div>
+
+  <!-- App Wrapper -->
+  <div class="app-container">
+
+    <!-- USER INTERFACE (CLIENT VIEW) -->
+    <main id="client-view" class="view-panel active">
+      
+      <!-- Premium Lounge Header -->
+      <header class="main-header">
+        <div class="brand-container">
+          <span class="brand-subtitle">VIP LOUNGE</span>
+          <h1 class="brand-title">AURA</h1>
+          <span class="brand-tagline">DIGITALE SHISHA-KARTE</span>
+        </div>
+        <div class="header-actions">
+          <button id="btn-surprise-trigger" class="btn-surprise" title="Zufallsmix würfeln">
+            <svg class="sparkle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m11.314 11.314l.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"/>
+            </svg>
+            <span>Überrasch mich</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Atmospheric Banner / Quick Recommendation -->
+      <section class="hero-banner">
+        <div class="hero-content">
+          <span class="badge-gold">Empfehlung des Hauses</span>
+          <h2>Signature Blend</h2>
+          <p>Entdecke unseren Bestseller „Gold Sensation“ – feine Pistazie abgerundet mit cremiger Bourbon-Vanille.</p>
+          <div class="hero-action-row">
+            <span class="price-tag">22,90 €</span>
+            <button class="btn-quick-view" onclick="app.showQuickRecommendation('mix-goldsensation')">Details ansehen</button>
+          </div>
+        </div>
+        <div class="hero-bg-overlay"></div>
+      </section>
+
+      <!-- Sticky Filter Area (Search & Tags) -->
+      <section class="filter-sticky-bar">
+        <div class="search-box-wrapper">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="menu-search" placeholder="Suche nach Sorte, Marke oder Zutat..." autocomplete="off">
+          <button id="search-clear" class="btn-clear hidden">&times;</button>
+        </div>
+
+        <!-- Tag Quick Filters -->
+        <div class="tag-filters-container">
+          <button class="tag-pill active" data-tag="all">Alle</button>
+          <button class="tag-pill" data-tag="fruchtig" data-color="fruchtig">
+            <span class="tag-dot"></span> Fruchtig
+          </button>
+          <button class="tag-pill" data-tag="ice" data-color="ice">
+            <span class="tag-dot"></span> Ice
+          </button>
+          <button class="tag-pill" data-tag="süß" data-color="suess">
+            <span class="tag-dot"></span> Süß
+          </button>
+          <button class="tag-pill" data-tag="cremig" data-color="cremig">
+            <span class="tag-dot"></span> Cremig
+          </button>
+          <button class="tag-pill" data-tag="stark" data-color="stark">
+            <span class="tag-dot"></span> Stark
+          </button>
+        </div>
+      </section>
+
+      <!-- Category Navigation Tabs -->
+      <nav class="category-tabs-nav" id="category-tabs">
+        <!-- Will be dynamically populated -->
+      </nav>
+
+      <!-- Shisha Items Display Grid -->
+      <section class="menu-display-section">
+        <div class="section-title-row">
+          <h2 id="current-category-name" class="category-heading">Standard</h2>
+          <span id="filtered-count" class="count-badge">0 Sorten</span>
+        </div>
+
+        <div id="shisha-grid" class="shisha-card-grid">
+          <!-- Dynamically populated cards go here -->
+        </div>
+
+        <div id="no-results" class="no-results-view hidden">
+          <div class="no-results-icon">💨</div>
+          <h3>Keine Sorten gefunden</h3>
+          <p>Versuche den Suchbegriff oder die Filter anzupassen.</p>
+          <button id="btn-reset-filters" class="btn-primary-glow">Filter zurücksetzen</button>
+        </div>
+      </section>
+      
+    </main>
+
+    <!-- ADMIN INTERFACE (ADMIN PANEL VIEW) -->
+    <section id="admin-view" class="view-panel">
+      <header class="admin-header">
+        <button id="btn-back-to-client" class="btn-secondary">
+          <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none">
+            <line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          Zurück zur Karte
+        </button>
+        <h2>AURA Admin Dashboard</h2>
+      </header>
+
+      <!-- PIN AUTHENTICATION CARD -->
+      <div id="admin-login-card" class="admin-login-box">
+        <div class="lock-icon">🔒</div>
+        <h3>Admin-Bereich geschützt</h3>
+        <p>Bitte gib den 4-stelligen PIN ein, um Sorten zu bearbeiten.</p>
+        <div class="pin-input-row">
+          <input type="password" id="admin-pin" maxlength="4" placeholder="••••" pattern="[0-9]*" inputmode="numeric">
+        </div>
+        <div id="login-error-msg" class="error-msg hidden">Falscher PIN! Bitte erneut versuchen.</div>
+        <button id="btn-submit-pin" class="btn-primary-glow">Freischalten</button>
+      </div>
+
+      <!-- ACTUAL ADMIN PANEL WORKSPACE (HIDDEN UNTIL AUTHENTICATED) -->
+      <div id="admin-workspace" class="admin-workspace-layout hidden">
+        
+        <!-- Quick Stats and General Settings -->
+        <div class="admin-summary-row">
+          <div class="admin-stat-card">
+            <span class="stat-num" id="stat-total-sorts">0</span>
+            <span class="stat-label">Aktive Sorten</span>
+          </div>
+          <div class="admin-stat-card">
+            <span class="stat-num" id="stat-out-of-stock">0</span>
+            <span class="stat-label">Ausverkauft</span>
+          </div>
+          <div class="admin-settings-actions">
+            <button id="btn-download-config" class="btn-action btn-gold-outline" title="Neue data.js für GitHub herunterladen">
+              📥 Konfig exportieren (data.js)
+            </button>
+            <button id="btn-reset-db" class="btn-action btn-danger-outline" title="Setzt alle Daten auf den Auslieferungszustand zurück">
+              ⚠️ Zurücksetzen
+            </button>
+          </div>
+        </div>
+
+        <div class="admin-grid-layout">
+          <!-- LEFT SIDE: Form to Add/Edit Sorte -->
+          <div class="admin-form-panel glass-card">
+            <h3 id="form-title">Neue Sorte hinzufügen</h3>
+            <form id="sorte-form" onsubmit="return false;">
+              <input type="hidden" id="edit-id">
+
+              <div class="form-group">
+                <label for="form-name">Name der Sorte *</label>
+                <input type="text" id="form-name" required placeholder="z. B. Love 66">
+              </div>
+
+              <div class="form-group">
+                <label for="form-brand">Hersteller/Marke *</label>
+                <input type="text" id="form-brand" required placeholder="z. B. Adalya">
+              </div>
+
+              <div class="form-group-row">
+                <div class="form-group">
+                  <label for="form-price">Preis (€) *</label>
+                  <input type="number" id="form-price" step="0.1" min="0" required placeholder="z. B. 16.90">
+                </div>
+                <div class="form-group">
+                  <label for="form-category">Kategorie *</label>
+                  <select id="form-category" required>
+                    <!-- Populated dynamically -->
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="form-description">Geschmacksbeschreibung (Mischung) *</label>
+                <textarea id="form-description" required rows="3" placeholder="z. B. Maracuja, Wassermelone, Honigmelone..."></textarea>
+              </div>
+
+              <div class="form-group">
+                <label>Geschmacks-Tags (Mehrfachauswahl)</label>
+                <div class="tags-checkbox-grid">
+                  <label class="tag-checkbox-item"><input type="checkbox" name="form-tags" value="fruchtig"> Fruchtig</label>
+                  <label class="tag-checkbox-item"><input type="checkbox" name="form-tags" value="ice"> Ice</label>
+                  <label class="tag-checkbox-item"><input type="checkbox" name="form-tags" value="süß"> Süß</label>
+                  <label class="tag-checkbox-item"><input type="checkbox" name="form-tags" value="cremig"> Cremig</label>
+                  <label class="tag-checkbox-item"><input type="checkbox" name="form-tags" value="stark"> Stark</label>
+                </div>
+              </div>
+
+              <div class="form-group toggles-grid">
+                <label class="toggle-control">
+                  <input type="checkbox" id="form-available" checked>
+                  <span class="control-indicator"></span> Verfügbar
+                </label>
+                <label class="toggle-control">
+                  <input type="checkbox" id="form-recommended">
+                  <span class="control-indicator"></span> Haus-Empfehlung
+                </label>
+                <label class="toggle-control">
+                  <input type="checkbox" id="form-bestseller">
+                  <span class="control-indicator"></span> Bestseller
+                </label>
+                <label class="toggle-control">
+                  <input type="checkbox" id="form-beginner">
+                  <span class="control-indicator"></span> Anfängerfreundlich
+                </label>
+                <label class="toggle-control">
+                  <input type="checkbox" id="form-extreme-ice">
+                  <span class="control-indicator"></span> Extreme Ice
+                </label>
+                <label class="toggle-control">
+                  <input type="checkbox" id="form-randomizer" checked>
+                  <span class="control-indicator"></span> Im Randomizer erlauben
+                </label>
+              </div>
+
+              <div class="form-actions-row">
+                <button type="button" id="btn-cancel-edit" class="btn-secondary hidden">Abbrechen</button>
+                <button type="submit" id="btn-save-sorte" class="btn-primary-glow">Speichern</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- RIGHT SIDE: List of existing Sorten -->
+          <div class="admin-table-panel glass-card">
+            <h3>Bestehende Sorten verwalten</h3>
+            <div class="admin-table-search-row">
+              <input type="text" id="admin-table-search" placeholder="Sorten durchsuchen...">
+            </div>
+            <div class="table-scroll-container">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Sorte</th>
+                    <th>Preis</th>
+                    <th>Kategorie</th>
+                    <th>Status</th>
+                    <th>Aktionen</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-table-body">
+                  <!-- Dynamic rows go here -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FOOTER NAV FOR QUICK SWITCHING (FOR TESTING AND CONVENIENCE) -->
+    <footer class="app-footer">
+      <p>&copy; 2026 Aura Premium Lounge. Alle Rechte vorbehalten.</p>
+      <button id="btn-admin-panel-toggle" class="btn-admin-link">🔑 Betreiber-Bereich</button>
+    </footer>
+
+  </div>
+
+  <!-- INTERACTIVE RANDOMIZER MODAL (SLOT-MACHINE EFFECT) -->
+  <div id="surprise-modal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <button class="modal-close">&times;</button>
+      
+      <div class="modal-header">
+        <span class="modal-subtitle">Der Shisha-Zufallsgenerator</span>
+        <h2>Was soll ich rauchen?</h2>
+        <p>Lass das Schicksal entscheiden. Unser System wählt einen Premium-Tabak für dich aus.</p>
+      </div>
+
+      <!-- Slot Machine Container -->
+      <div class="slot-machine-viewport">
+        <!-- Glowing frame -->
+        <div class="slot-frame"></div>
+        <div class="slot-laser-line"></div>
+        
+        <!-- Reel Container containing the sliding cards -->
+        <div class="slot-reel-container">
+          <div id="slot-reel" class="slot-reel-strip">
+            <!-- Will be dynamically filled with 40-50 sliding entries -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Result Card (Shown after spin finishes) -->
+      <div id="slot-result" class="slot-result-panel hidden">
+        <div class="result-highlight-badge">DEINE SHISHA</div>
+        <h3 id="result-name">Pistazie</h3>
+        <span id="result-brand" class="result-brand-label">HOLSTER</span>
+        <p id="result-desc">Cremig, nussig und unwiderstehlich. Feine, geröstete Pistazie abgerundet mit einer süßen Vanillecreme-Note.</p>
+        
+        <div class="result-info-bar">
+          <div id="result-tags" class="card-tags">
+            <!-- Dynamic tags -->
+          </div>
+          <span id="result-price" class="result-price-tag">16,90 €</span>
+        </div>
+      </div>
+
+      <!-- Action Row -->
+      <div class="modal-actions-row">
+        <button id="btn-spin" class="btn-primary-glow btn-large">
+          <span class="spin-icon">🎰</span> Starten / Drehen
+        </button>
+        <button id="btn-save-choice" class="btn-secondary btn-large hidden">
+          Auswählen & Speichern
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOAD DATA & LOGIC SCRIPTS -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
